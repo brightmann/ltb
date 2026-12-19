@@ -17,7 +17,7 @@ export default async ({ params, searchParams }: Props) => {
     getCateListCacheAPI(),
   ]);
 
-  const cateInfo = findCateById(cateListData?.result ?? [], id);
+  const cateInfo = findCateById(cateListData?.result ?? [], Number(id));
 
   return (
     <CateHero image={CATE_HERO_IMAGE}>
