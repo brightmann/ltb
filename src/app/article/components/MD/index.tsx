@@ -148,11 +148,11 @@ function MarkdownImage({
   }, [imageSrc]);
 
   return (
-    <span className="flex justify-center my-4 dark:brightness-90">
+    <span className="flex justify-center-safe my-4 dark:brightness-90">
       <img
         alt={alt}
         src={imageSrc}
-        className={`${className ?? 'max-h-125'} ${loaded ? '' : 'markdown-img--loading'}`}
+        className={`${className ?? 'h-auto max-w-full xl:[.ArticlePage_.markdown-body>p>span>&]:shrink-0 xl:[.ArticlePage_.markdown-body>p>span>&]:max-w-[min(70vw,64rem)]'} ${loaded ? '' : 'markdown-img--loading'}`}
         onLoad={markLoaded}
         ref={(node) => {
           if (node?.complete) markLoaded();
