@@ -1,3 +1,4 @@
+import { sitePath } from '@/utils/sitePath';
 import Image, { StaticImageData } from 'next/image';
 
 type CoverImageSrc = string | StaticImageData;
@@ -28,7 +29,7 @@ export default function CoverImage({
 
   return (
     <div className={`${containerClassName} overflow-hidden`} style={containerStyle}>
-      <Image src={src} alt={alt} fill className={className} priority={priority} sizes={sizes} suppressHydrationWarning />
+      <Image src={typeof src === 'string' ? sitePath(src) : src} alt={alt} fill className={className} priority={priority} sizes={sizes} suppressHydrationWarning />
     </div>
   );
 }

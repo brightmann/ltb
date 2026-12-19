@@ -5,6 +5,8 @@ import { getArticlePagingCacheAPI } from '@/lib/article';
 import { getAuthorDataCacheAPI, getWebConfigCacheAPI } from '@/lib/config';
 import { getRecordListCacheAPI } from '@/lib/record';
 
+export const dynamic = 'force-static';
+
 export async function GET() {
   const web = await getWebConfigCacheAPI();
   const user = await getAuthorDataCacheAPI();

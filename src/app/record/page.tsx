@@ -1,3 +1,4 @@
+import { githubPages } from '@/utils/sitePath';
 import { Metadata } from 'next';
 
 import { getRecordListCacheAPI } from '@/lib/record';
@@ -15,7 +16,7 @@ interface Props {
 }
 
 export default async (props: Props) => {
-  const { id } = await props.searchParams;
+  const id = githubPages ? undefined : (await props.searchParams).id;
   const { data } = await getRecordListCacheAPI({ pageNum: 1, pageSize: PAGE_SIZE });
 
   return (

@@ -1,5 +1,7 @@
 'use client';
 
+import { sitePath } from '@/utils/sitePath';
+
 import Image from 'next/image';
 import { ReactNode } from 'react';
 import Ripple from '@/components/Ripple';
@@ -30,7 +32,7 @@ export default ({ src, covers = [], isRipple = true, fullImage = false, priority
       <div className={containerClass}>
         {bgImage && (
           <Image
-            src={bgImage}
+            src={sitePath(bgImage)}
             alt=""
             fill
             priority={priority}

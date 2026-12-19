@@ -1,5 +1,7 @@
 'use client';
 
+import { sitePath } from '@/utils/sitePath';
+
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import type { TocHeading } from '@/utils/article';
@@ -138,7 +140,7 @@ function MarkdownImage({
   className,
   onPreview,
 }: React.ImgHTMLAttributes<HTMLImageElement> & { onPreview?: (src: string) => void }) {
-  const imageSrc = typeof src === 'string' ? src : undefined;
+  const imageSrc = typeof src === 'string' ? sitePath(src) : undefined;
   const [loaded, setLoaded] = useState(() => !!imageSrc && loadedImageUrls.has(imageSrc));
 
   const markLoaded = useCallback(() => {
@@ -194,7 +196,7 @@ const MarkdownBody = memo(function MarkdownBody({
             return <WidgetRenderer data={payload} onPreview={onOpenGalleryPreview} />;
           }
         }
-        return <a href={href}>{children}</a>;
+        return <a href={href ? sitePath(href) : href}>{children}</a>;
       },
       // CodeBlock / Widget 自身已输出完整块级结构，避免再包一层 pre
       pre: ({ children }) => <>{children}</>,

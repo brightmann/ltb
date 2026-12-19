@@ -4,6 +4,10 @@ import type { PublicConfig, Theme, Web } from '@/types/app/config';
 import type { Tag } from '@/types/app/tag';
 import entries from './generated/posts.json';
 
+export const localArticleIds = () => posts.map(({ id }) => id);
+export const localCategoryIds = () => [...categories.values()].map(({ id }) => id);
+export const localTags = () => [...tags.values()];
+
 interface Entry {
   id: number;
   title: string;

@@ -1,3 +1,11 @@
+import { githubPages } from '@/utils/sitePath';
+
+export async function generateStaticParams() {
+  if (!githubPages) return [];
+  const { data } = await getAlbumListCacheAPI();
+  return data?.result.length ? data.result.map(({ id }) => ({ id: String(id) })) : [{ id: '0' }];
+}
+
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 

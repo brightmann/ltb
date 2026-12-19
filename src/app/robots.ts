@@ -1,6 +1,8 @@
 import { MetadataRoute } from 'next';
 import { getWebConfigCacheAPI } from '@/lib/config';
 
+export const dynamic = "force-static";
+
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const webConfig = await getWebConfigCacheAPI();
 

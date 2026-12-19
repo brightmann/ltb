@@ -1,3 +1,11 @@
+import { githubPages } from '@/utils/sitePath';
+
+export async function generateStaticParams() {
+  if (!githubPages) return [];
+  const { data } = await getWallCateListCacheAPI();
+  return Array.isArray(data) && data.length ? data.map(({ mark }) => ({ cate: mark })) : [{ cate: 'all' }];
+}
+
 import { Metadata } from 'next';
 import { getWallCateListCacheAPI, getCateWallListCacheAPI } from '@/lib/wall';
 import WallPageClient from '../components/WallPageClient';

@@ -1,4 +1,6 @@
 
+import FilteredArticleList from '@/components/Pagination/FilteredArticleList';
+import { githubPages } from '@/utils/sitePath';
 import Classics from '@/components/ArticleLayout/Classics';
 import Pagination from '@/components/Pagination';
 import { getTagArticleListCacheAPI } from '@/lib/tag';
@@ -9,6 +11,8 @@ interface Props {
 }
 
 export default async ({ id, searchParams }: Props) => {
+  if (githubPages) return <FilteredArticleList id={id} kind="tag" />;
+
   const { page: pageParam, name } = await searchParams;
   const page = Number(pageParam) || 1;
 

@@ -1,4 +1,5 @@
-
+import { localArticleIds } from '@/content/local-api';
+import { githubPages } from '@/utils/sitePath';
 import { getWebConfigCacheAPI } from '@/lib/config';
 import { getArticleCacheAPI } from '@/lib/article';
 import { getThemeConfigCacheAPI, getThemeCoversCacheAPI } from '@/lib/theme';
@@ -23,7 +24,11 @@ import { LuTimer } from 'react-icons/lu';
 import dayjs from 'dayjs';
 import { notFound } from 'next/navigation';
 
-export const dynamicParams = true;
+export function generateStaticParams() {
+  if (!githubPages) return [];
+  const routes = localArticleIds().map((id) => ({ id: String(id) }));
+  return routes.length ? routes : [{ id: '0' }];
+}
 
 interface Props {
   params: Promise<{ id: number }>;
