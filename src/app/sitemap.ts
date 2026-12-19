@@ -2,6 +2,8 @@ import { MetadataRoute } from 'next';
 import { getAllArticleListCacheAPI } from '@/lib/article';
 import { getWebConfigCacheAPI } from '@/lib/config';
 
+export const dynamic = "force-static";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 获取网站配置
   const webConfig = await getWebConfigCacheAPI();

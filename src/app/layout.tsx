@@ -1,3 +1,4 @@
+import { sitePath } from '@/utils/sitePath';
 import localFont from 'next/font/local';
 import { Metadata } from 'next';
 import { Suspense } from 'react';
@@ -77,9 +78,9 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
     icons: {
-      icon: data?.favicon ?? '/favicon.ico',
-      shortcut: data?.favicon ?? '/favicon.ico',
-      apple: data?.favicon ?? '/favicon.ico',
+      icon: sitePath(data?.favicon ?? '/favicon.ico'),
+      shortcut: sitePath(data?.favicon ?? '/favicon.ico'),
+      apple: sitePath(data?.favicon ?? '/favicon.ico'),
     },
   };
 }
