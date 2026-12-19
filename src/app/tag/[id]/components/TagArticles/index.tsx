@@ -1,4 +1,3 @@
-import { connection } from 'next/server';
 
 import Classics from '@/components/ArticleLayout/Classics';
 import Pagination from '@/components/Pagination';
@@ -10,7 +9,6 @@ interface Props {
 }
 
 export default async ({ id, searchParams }: Props) => {
-  await connection();
   const { page: pageParam, name } = await searchParams;
   const page = Number(pageParam) || 1;
 

@@ -36,7 +36,7 @@ export default async () => {
         <div className="flex justify-center py-4 border-t border-[#eee] dark:border-[#3d4654]">
           <Tooltip content="一款免费、开源、年轻、高颜值的现代化博客管理系统">
             <div className="flex justify-center items-center space-x-3">
-              <img src="https://bu.dusays.com/2025/12/04/6930fdfbda057.png" width={30} height={30} alt="ThriveX 博客管理系统" />
+              <Image src="/favicon.ico" width={30} height={30} alt="" />
               <Link href="https://thrivex.liuyuyang.net/" target="_blank" className="dark:text-white hover:text-primary">
                 {' '}
                 基于开源项目 ThriveX 构建

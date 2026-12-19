@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import { connection } from 'next/server';
 
 import { getAlbumListCacheAPI } from '@/lib/album';
 import AlbumGallery from './components/AlbumGallery';
@@ -10,7 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default async function AlbumPage() {
-  await connection();
   const response = await getAlbumListCacheAPI();
 
   if (response.code !== 200) {

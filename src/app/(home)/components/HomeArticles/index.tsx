@@ -1,4 +1,3 @@
-import { connection } from 'next/server';
 
 import ArticleLayout from '@/components/ArticleLayout';
 import { getArticlePagingCacheAPI } from '@/lib/article';
@@ -10,7 +9,6 @@ interface Props {
 }
 
 export default async ({ searchParams }: Props) => {
-  await connection();
   const { page: pageParam } = await searchParams;
   const page = Number(pageParam) || 1;
 

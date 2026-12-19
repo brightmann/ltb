@@ -1,4 +1,3 @@
-import { connection } from 'next/server';
 import { Suspense } from 'react';
 
 import NProgress from '@/components/NProgress';
@@ -9,7 +8,6 @@ import BaiduStatis from '@/components/BaiduStatis';
 import FloatingBlock from '@/components/FloatingBlock';
 import ThemeTransition from '@/components/ThemeTransition';
 import AppConfigProvider from '@/components/AppConfigProvider';
-import RecordEntry from '@/components/RecordEntry';
 import { getAppConfigCacheAPI } from '@/lib/config';
 
 interface Props {
@@ -17,7 +15,6 @@ interface Props {
 }
 
 export default async function RootLayoutContent({ children }: Props) {
-  await connection();
   const { web: data, theme, other, publicConfig, author } = await getAppConfigCacheAPI();
 
   return (
@@ -38,7 +35,6 @@ export default async function RootLayoutContent({ children }: Props) {
 
         <Footer />
         <FloatingBlock />
-        <RecordEntry />
         <ThemeTransition />
       </AppConfigProvider>
     </>

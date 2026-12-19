@@ -28,7 +28,7 @@ export interface Article {
     likeCount?: number,
     shareCount?: number,
     config: Config,
-    prev: { id: number, title: string },
-    next: { id: number, title: string },
+    prev: { id: number, title: string } | null,
+    next: { id: number, title: string } | null,
     createTime: string,
 }

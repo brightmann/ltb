@@ -36,3 +36,8 @@ yarn-error.log*
 next-env.d.ts
 
 .next.zip
+
+# Generated Cloudflare and local content output
+/.open-next/
+/.wrangler/
+/src/content/generated/

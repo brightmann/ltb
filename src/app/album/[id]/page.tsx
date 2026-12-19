@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { connection } from 'next/server';
 
 import { getAlbumListCacheAPI, getAlbumPhotosCacheAPI } from '@/lib/album';
 import AlbumPhotos from './components/AlbumPhotos';
@@ -25,7 +24,6 @@ export async function generateMetadata({ params }: PageProps<'/album/[id]'>): Pr
 }
 
 export default async function AlbumPhotosPage({ params }: PageProps<'/album/[id]'>) {
-  await connection();
   const { id } = await params;
   const albumId = getAlbumId(id);
   if (!albumId) notFound();

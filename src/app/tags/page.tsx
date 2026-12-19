@@ -1,6 +1,5 @@
 import { getTagListCacheAPI } from '@/lib/tag';
 import { Metadata } from 'next';
-import { connection } from 'next/server';
 import TagsPageClient from './components/TagsPageClient';
 
 export const metadata: Metadata = {
@@ -9,7 +8,6 @@ export const metadata: Metadata = {
 };
 
 export default async () => {
-  await connection();
   const { data } = await getTagListCacheAPI();
   return <TagsPageClient tags={data?.result ?? []} />;
 };

@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import { connection } from 'next/server';
 
 import { getRecordListCacheAPI } from '@/lib/record';
 import RecordTimeline from './components/RecordTimeline';
@@ -16,7 +15,6 @@ interface Props {
 }
 
 export default async (props: Props) => {
-  await connection();
   const { id } = await props.searchParams;
   const { data } = await getRecordListCacheAPI({ pageNum: 1, pageSize: PAGE_SIZE });
 
