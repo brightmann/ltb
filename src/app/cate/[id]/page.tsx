@@ -1,3 +1,6 @@
+import { notFound } from 'next/navigation';
+import { localCategoryIds } from '@/content/local-api';
+import { githubPages } from '@/utils/sitePath';
 import { Suspense } from 'react';
 import { Metadata } from 'next';
 
@@ -7,15 +10,21 @@ import CateHeroSection from './components/CateHeroSection';
 import CateArticles from './components/CateArticles';
 import { findCateById } from '../utils';
 
+export function generateStaticParams() {
+  if (!githubPages) return [];
+  const routes = localCategoryIds().map((id) => ({ id: String(id) }));
+  return routes.length ? routes : [{ id: '0' }];
+}
+
 interface Props {
   params: Promise<{ id: number }>;
   searchParams: Promise<{ page?: number; name?: string }>;
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const [params, searchParams] = await Promise.all([props.params, props.searchParams]);
+  const [params, searchParams] = await Promise.all([props.params, githubPages ? Promise.resolve({ name: undefined }) : props.searchParams]);
   const { data: cateListData } = await getCateListCacheAPI();
-  const cateInfo = findCateById(cateListData?.result ?? [], params.id);
+  const cateInfo = findCateById(cateListData?.result ?? [], Number(params.id));
   const name = cateInfo?.name ?? searchParams.name ?? '分类';
 
   return {
@@ -26,15 +35,17 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async (props: Props) => {
   const params = await props.params;
-  const id = params.id;
+  const id = Number(params.id);
+  if (githubPages && !id) notFound();
+  const searchParams = githubPages ? Promise.resolve({}) : props.searchParams;
 
   return (
     <div className="min-h-screen bg-background text-foreground dark:bg-black-a">
-      <CateHeroSection params={props.params} searchParams={props.searchParams} />
+      <CateHeroSection params={props.params} searchParams={searchParams} />
 
       <main className="relative mx-auto max-w-[900px] px-3 pb-10 sm:mt-8 sm:px-6 sm:pb-12 lg:px-8">
         <Suspense fallback={<ArticlesFallback count={3} />}>
-          <CateArticles id={id} searchParams={props.searchParams} />
+          <CateArticles id={id} searchParams={searchParams} />
         </Suspense>
       </main>
     </div>
