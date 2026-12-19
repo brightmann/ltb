@@ -1,29 +1,12 @@
-import { Suspense } from 'react';
+import { permanentRedirect } from 'next/navigation';
+import HomePage from './components/HomePage';
 
-import Container from '@/components/Container';
-import ArticlesFallback from '@/components/ArticlesFallback';
-import SlideFallback from '@/components/SlideFallback';
-import HomeShell from './components/HomeShell';
-import HomeArticles from './components/HomeArticles';
-import HomeSidebar from './components/HomeSidebar';
-
-interface Props {
-  searchParams: Promise<{ page?: number }>;
+export default async function Page({ searchParams }: {
+  searchParams: Promise<{ page?: string | string[] }>;
+}) {
+  const { page } = await searchParams;
+  if (typeof page === 'string' && /^[1-9]\d*$/.test(page) && Number.isSafeInteger(Number(page))) {
+    permanentRedirect(page === '1' ? '/' : `/page/${page}`);
+  }
+  return <HomePage page={1} />;
 }
-
-export default (props: Props) => (
-  <>
-    <Suspense fallback={<SlideFallback />}>
-      <HomeShell />
-    </Suspense>
-    
-    <Container>
-      <Suspense fallback={<ArticlesFallback />}>
-        <HomeArticles searchParams={props.searchParams} />
-      </Suspense>
-      <Suspense fallback={null}>
-        <HomeSidebar />
-      </Suspense>
-    </Container>
-  </>
-);

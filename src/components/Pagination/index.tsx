@@ -5,6 +5,7 @@ interface Props {
   page: number;
   basePath: string;
   path?: string;
+  urlMode?: 'query' | 'path';
   className?: string;
 }
 
@@ -14,11 +15,12 @@ function parseQuery(path?: string): Record<string, string> {
   return Object.fromEntries(new URLSearchParams(qs));
 }
 
-export default ({ total, page, basePath, path, className }: Props) => (
+export default ({ total, page, basePath, path, urlMode, className }: Props) => (
   <Pagination
     current={+page}
     totalPages={total}
     basePath={basePath}
+    urlMode={urlMode}
     query={parseQuery(path)}
     className={className}
   />

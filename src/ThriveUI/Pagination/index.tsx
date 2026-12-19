@@ -11,6 +11,7 @@ export function buildPageHref(
   page: number,
   options?: {
     param?: string;
+    urlMode?: 'query' | 'path';
     query?: QueryRecord;
   },
 ): string {
@@ -23,12 +24,15 @@ export function buildPageHref(
     }
   }
 
-  if (page > 1) {
+  if (page > 1 && options?.urlMode !== 'path') {
     search.set(param, String(page));
   }
 
   const qs = search.toString();
-  const path = pathname || '/';
+  const base = pathname || '/';
+  const path = options?.urlMode === 'path' && page > 1
+    ? `${base.replace(/\/$/, '')}/page/${page}`
+    : base;
   return qs ? `${path}?${qs}` : path;
 }
 
@@ -81,6 +85,7 @@ export interface PaginationProps {
   totalPages: number;
   /** 用于生成分页链接的基础路径 */
   basePath: string;
+  urlMode?: 'query' | 'path';
   /** 数据总条数，用于展示统计文案 */
   totalItems?: number;
   /** 每页条数，默认 10 */
@@ -288,6 +293,7 @@ export default function Pagination({
   current,
   totalPages,
   basePath,
+  urlMode = 'query',
   totalItems,
   pageSize = 10,
   siblingCount = 1,
@@ -296,7 +302,7 @@ export default function Pagination({
   query,
   className = '',
 }: PaginationProps) {
-  const hrefForPage = (page: number) => buildPageHref(basePath, page, { query });
+  const hrefForPage = (page: number) => buildPageHref(basePath, page, { query, urlMode });
   const listRef = useRef<HTMLUListElement>(null);
   const activeRef = useRef<HTMLSpanElement>(null);
   const [cursor, setCursor] = useState({ x: 0, width: 36, visible: false });
