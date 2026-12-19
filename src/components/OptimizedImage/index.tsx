@@ -1,3 +1,4 @@
+import { sitePath } from '@/utils/sitePath';
 import Image, { StaticImageData } from 'next/image';
 
 type OptimizedImageSrc = string | StaticImageData;
@@ -35,7 +36,7 @@ export default function OptimizedImage({
   style,
   onError,
 }: OptimizedImageProps) {
-  const normalizedSrc = typeof src === 'string' ? src.trim() : src;
+  const normalizedSrc = typeof src === 'string' ? sitePath(src.trim()) : src;
 
   if (!normalizedSrc) return null;
 
